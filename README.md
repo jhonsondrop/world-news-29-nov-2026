@@ -6,7 +6,7 @@
 
 Sunday 29 November 2026 — The World in One Day (Satellite Map, 6 Verified Stories & UTC Timeline)
 
-One-page photojournalism broadsheet summarizing six verified global news stories from Sunday, 29 November 2026 across five continents, with a satellite location map, editorial photos, UTC timeline, sports desk, and date check.
+A single-page broadsheet that gathers six checked news stories from Sunday, 29 November 2026, spanning five continents, with a satellite map of the story locations, editorial photographs, a UTC timeline, a sports desk, and a date check.
 
 ## Run it
 
