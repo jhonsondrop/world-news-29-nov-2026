@@ -1,19 +1,26 @@
 from pathlib import Path
-import shutil
 
-ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / "entry.png"
-OUTPUT = Path("/output/entry.png")
+HERE = Path(__file__).resolve().parent
+IMAGE = HERE / "entry.png"
+TARGET = Path("/output/entry.png")
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+MAX_BYTES = 1024 * 1024
+
+
+def load_image() -> bytes:
+    data = IMAGE.read_bytes()
+    if not data:
+        raise ValueError("entry.png is empty")
+    if data[:8] != PNG_SIGNATURE:
+        raise ValueError("entry.png does not start with the PNG signature")
+    if len(data) > MAX_BYTES:
+        raise ValueError("entry.png is larger than 1 MiB")
+    return data
 
 
 def main() -> None:
-    data = SOURCE.read_bytes()
-    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise ValueError("entry.png is not a PNG file")
-    if len(data) > 1024 * 1024:
-        raise ValueError("entry.png is larger than 1 MiB")
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_bytes(data)
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_bytes(load_image())
 
 
 if __name__ == "__main__":
